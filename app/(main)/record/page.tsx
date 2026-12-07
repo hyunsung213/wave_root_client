@@ -29,6 +29,31 @@ const subscribeToHydration = () => () => {};
 const clientSnapshot = () => true;
 const serverSnapshot = () => false;
 
+function getEventStyle(title?: string) {
+  if (title?.includes("싹")) {
+    return {
+      emoji: "🌱",
+      iconBgColor: "bg-[#eef7e6]",
+      iconBorderColor: "border-gray-100",
+      titleColor: "text-[#6ea447]",
+    };
+  }
+  if (title?.includes("열매")) {
+    return {
+      emoji: "🍎",
+      iconBgColor: "bg-red-50",
+      iconBorderColor: "border-red-100",
+      titleColor: "text-red-500",
+    };
+  }
+  return {
+    emoji: "📝",
+    iconBgColor: "bg-orange-50",
+    iconBorderColor: "border-orange-100",
+    titleColor: "text-orange-500",
+  };
+}
+
 export default function RecordPage() {
   const router = useRouter();
   const myPlants = useStore((state) => state.myPlants);
@@ -194,7 +219,7 @@ export default function RecordPage() {
         {/* 식물 캐러셀 */}
         <section>
           <div 
-            className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 hide-scrollbar"
+            className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2"
             onScroll={(e) => {
               const container = e.currentTarget;
               const newIndex = Math.round(container.scrollLeft / container.clientWidth);
@@ -266,17 +291,11 @@ export default function RecordPage() {
                     <div aria-hidden="true" className="absolute bottom-5 left-[13px] top-5 w-0.5 rounded-full bg-gray-200" />
                     <ol className="flex flex-col gap-4">
                       {eventsHistory.map((event, idx) => {
-                      let emoji = "📝";
+                      const { emoji } = getEventStyle(event.title);
                       const iconBgColor = "bg-[#f2f7ed]";
                       const iconBorderColor = "border-[#e4eedb]";
                       const dotColor = idx === 0 ? "bg-[#6ea447]" : "bg-gray-300";
                       const titleColor = "text-gray-800";
-
-                      if (event.title?.includes("싹")) {
-                        emoji = "🌱";
-                      } else if (event.title?.includes("열매")) {
-                        emoji = "🍅";
-                      }
 
                       return (
                         <li key={event._id || idx} className="grid min-w-0 grid-cols-[28px_minmax(0,1fr)] gap-3">
@@ -327,68 +346,53 @@ export default function RecordPage() {
 
       <div className="h-12"></div>
 
-      {selectedEvent && <BottomSheet open={isSheetOpen} onClose={closeSheet}>
-        {selectedEvent && (
-          <>
-                  <div className="flex items-center gap-4 mb-6 mt-2">
-                    {(() => {
-                      let emoji = "📝";
-                      let iconBgColor = "bg-orange-50";
-                      let iconBorderColor = "border-orange-100";
-                      let titleColor = "text-orange-500";
-                      
-                      if (selectedEvent.title?.includes("싹")) {
-                        emoji = "🌱"; iconBgColor = "bg-[#eef7e6]"; iconBorderColor = "border-gray-100"; titleColor = "text-[#6ea447]";
-                      } else if (selectedEvent.title?.includes("열매")) {
-                        emoji = "🍎"; iconBgColor = "bg-red-50"; iconBorderColor = "border-red-100"; titleColor = "text-red-500";
-                      }
-                      
-                      return (
-                        <>
-                          {selectedEvent.imageUrl ? (
-                            <div className="w-16 h-16 relative rounded-2xl overflow-hidden shrink-0 border border-gray-100 shadow-sm">
-                              <Image 
-                                src={selectedEvent.imageUrl} 
-                                alt="기록 이미지" 
-                                fill 
-                                className="object-cover"
-                              />
-                            </div>
-                          ) : (
-                            <div className={`w-16 h-16 ${iconBgColor} rounded-2xl flex items-center justify-center text-3xl shrink-0 border ${iconBorderColor}`}>
-                              {emoji}
-                            </div>
-                          )}
-                          <div className="flex-1 min-w-0">
-                            <h4 className={`font-extrabold text-[17px] mb-1.5 leading-tight ${titleColor}`}>{selectedEvent.title}</h4>
-                            <p className="text-xs font-medium text-gray-400">
-                              {isMounted ? formatDate(selectedEvent.eventDate || selectedEvent.createdAt) : ""}
-                            </p>
-                          </div>
-                        </>
-                      );
-                    })()}
-                  </div>
+      {selectedEvent && (() => {
+        const { emoji, iconBgColor, iconBorderColor, titleColor } = getEventStyle(selectedEvent.title);
 
-                  <div className="bg-gray-50 rounded-2xl p-5 mb-6 border border-gray-100">
-                    <p className="whitespace-pre-wrap text-sm font-medium leading-relaxed text-gray-800">
-                      {selectedEvent.content}
-                    </p>
-                  </div>
+        return (
+          <BottomSheet open={isSheetOpen} onClose={closeSheet} title="성장 기록 상세">
+            <div className="flex items-center gap-4 mb-6 mt-2">
+              {selectedEvent.imageUrl ? (
+                <div className="w-16 h-16 relative rounded-2xl overflow-hidden shrink-0 border border-gray-100 shadow-sm">
+                  <Image
+                    src={selectedEvent.imageUrl}
+                    alt="기록 이미지"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              ) : (
+                <div className={`w-16 h-16 ${iconBgColor} rounded-2xl flex items-center justify-center text-3xl shrink-0 border ${iconBorderColor}`}>
+                  {emoji}
+                </div>
+              )}
+              <div className="flex-1 min-w-0">
+                <h4 className={`font-extrabold text-[17px] mb-1.5 leading-tight ${titleColor}`}>{selectedEvent.title}</h4>
+                <p className="text-xs font-medium text-gray-400">
+                  {isMounted ? formatDate(selectedEvent.eventDate || selectedEvent.createdAt) : ""}
+                </p>
+              </div>
+            </div>
 
-                  {selectedEvent.imageUrl && (
-                    <div className="w-full aspect-[9/16] relative rounded-2xl overflow-hidden border border-gray-100 shadow-sm bg-black/5">
-                      <Image 
-                        src={selectedEvent.imageUrl} 
-                        alt="성장 일지 이미지" 
-                        fill 
-                        className="object-contain"
-                      />
-                    </div>
-                  )}
-          </>
-        )}
-      </BottomSheet>}
+            <div className="bg-gray-50 rounded-2xl p-5 mb-6 border border-gray-100">
+              <p className="whitespace-pre-wrap text-sm font-medium leading-relaxed text-gray-800">
+                {selectedEvent.content}
+              </p>
+            </div>
+
+            {selectedEvent.imageUrl && (
+              <div className="w-full aspect-[9/16] relative rounded-2xl overflow-hidden border border-gray-100 shadow-sm bg-black/5">
+                <Image
+                  src={selectedEvent.imageUrl}
+                  alt="성장 일지 이미지"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            )}
+          </BottomSheet>
+        );
+      })()}
     </div>
   );
 }

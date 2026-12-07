@@ -9,6 +9,7 @@ import { getPlantImage } from "@/lib/plantImages";
 import { useStore } from "@/store/useStore";
 import { getCatalog, getMyCoupons, getMyOrder, type AvailableCoupon, type CatalogProduct, type FarmSiteCode } from "@/lib/get";
 import { cancelAdoptionOrder, createAdoptionOrder, validateAdoptionCoupon, type CheckoutOrder } from "@/lib/post";
+import { getErrorMessage } from "@/lib/errors";
 import BottomSheet from "@/components/ui/BottomSheet";
 
 const PASS_PRICE = 3900;
@@ -104,7 +105,7 @@ export default function CheckoutPage() {
       setValidatedCoupon({ code: result.coupon.code, name: result.coupon.name, discountAmount: result.discountAmount, amountDue: result.amountDue });
       setCouponCode(result.coupon.code);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "쿠폰을 확인하지 못했어요.");
+      setError(getErrorMessage(cause, "쿠폰을 확인하지 못했어요."));
     } finally { setBusy(false); }
   }
 
@@ -126,7 +127,7 @@ export default function CheckoutPage() {
       sessionStorage.setItem(orderStorageKey, result.order._id);
       setOrder(result.order);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "주문을 접수하지 못했어요. 다시 시도해주세요.");
+      setError(getErrorMessage(cause, "주문을 접수하지 못했어요. 다시 시도해주세요."));
     } finally { setBusy(false); }
   }
 
@@ -146,7 +147,7 @@ export default function CheckoutPage() {
       sessionStorage.removeItem(orderStorageKey);
       refreshCoupons();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "주문을 취소하지 못했어요.");
+      setError(getErrorMessage(cause, "주문을 취소하지 못했어요."));
     } finally { setBusy(false); }
   }
 

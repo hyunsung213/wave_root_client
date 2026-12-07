@@ -11,6 +11,7 @@ import { getPlantById, getPlantCurrent, type PlantSensor } from "@/lib/get";
 import { createEvent, getWaterCommand, requestPlantWater, type WaterCommand } from "@/lib/post";
 import { useStore, type Plant } from "@/store/useStore";
 import { readDraft, removeDraft, writeDraft } from "@/lib/drafts";
+import { getErrorMessage } from "@/lib/errors";
 import BrandLogo from "@/components/layout/BrandLogo";
 import { CollapseVideoIcon, ExpandVideoIcon } from "@/components/live/StreamViewIcons";
 
@@ -326,7 +327,7 @@ export default function LivePage() {
       setWaterRetryPlantId(null);
       setWaterStatus("급수 요청을 접수했어요. 장치 상태를 확인하고 있어요.");
     } catch (error) {
-      setWaterError(error instanceof Error ? error.message : "급수 요청의 결과를 확인하지 못했어요.");
+      setWaterError(getErrorMessage(error, "급수 요청의 결과를 확인하지 못했어요."));
       setWaterRetryPlantId(plantId);
       setWaterStatus("결과가 불확실해요. 다시 누르면 같은 요청 ID로 확인하며 새 급수를 만들지 않습니다.");
     } finally {

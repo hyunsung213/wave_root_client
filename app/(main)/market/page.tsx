@@ -102,7 +102,7 @@ export default function MarketPage() {
     setTimeout(() => setSelectedPlant(null), 400);
   };
 
-  // 상품 확인 화면으로 이동한다. 결제는 주문 API가 준비될 때까지 진행하지 않는다.
+  // 상품 확인 및 분양 주문 화면으로 이동한다.
   const goToCheckout = () => {
     if (!selectedPlant) return;
     if (catalog?.[selectedPlant.siteCode].find((product) => product.id === selectedPlant.id)?.status !== "available") {

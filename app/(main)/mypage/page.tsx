@@ -180,7 +180,7 @@ export default function MyPage() {
 
           <div className="bg-white border border-gray-100 rounded-[1.5rem] pt-5 pb-3 shadow-sm">
             {loading ? (
-              <div className="flex gap-3 overflow-x-auto pb-2 hide-scrollbar px-5">
+              <div className="flex gap-3 overflow-x-auto pb-2 px-5">
                 {[1, 2, 3].map((i) => (
                   <div key={i} className="min-w-[96px] h-[140px] bg-white border border-gray-100 rounded-[1.25rem] p-3 flex flex-col items-center justify-center animate-pulse shrink-0">
                     <div className="w-11 h-11 bg-gray-100 rounded-full mb-2"></div>
@@ -194,7 +194,7 @@ export default function MyPage() {
             ) : myPlants.length === 0 ? (
               <div className="px-5 pb-3"><EmptyState message="아직 분양받은 식물이 없어요." action={<button type="button" onClick={() => router.push('/market')} className="min-h-11 rounded-xl bg-[#6ea447] px-5 font-bold text-white">식물 둘러보기</button>} /></div>
             ) : (
-              <div className="flex gap-3 overflow-x-auto pb-2 snap-x hide-scrollbar px-5">
+              <div className="flex gap-3 overflow-x-auto pb-2 snap-x px-5">
                 {myPlants.map((plant, idx) => {
                   const isActive = idx === 0;
                   const { percent } = getGrowth(plant.createdAt);
@@ -266,7 +266,7 @@ export default function MyPage() {
       <div className="h-12"></div>
 
       {/* 식물 설정 바텀 시트 */}
-      {selectedPlant && <BottomSheet open={isSheetOpen} onClose={closeSheet} halfY={220}>
+      {selectedPlant && <BottomSheet open={isSheetOpen} onClose={closeSheet} title="식물 관리" halfY={220}>
         {selectedPlant &&
           (() => {
                   const { startDate, harvestDate, remaining, percent } = getGrowth(selectedPlant.createdAt);

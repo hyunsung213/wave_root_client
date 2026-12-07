@@ -133,7 +133,7 @@ export default function NotificationsPage() {
       </header>
 
       {/* 알림 목록 */}
-      <div className="app-page-content hide-scrollbar flex-1 overflow-y-auto pb-20 pt-6">
+      <div className="app-page-content flex-1 overflow-y-auto pb-20 pt-6">
         {loading ? (
           <div role="status" aria-label="알림을 불러오는 중" className="flex flex-col gap-4">
             <span className="sr-only">알림을 불러오는 중…</span>

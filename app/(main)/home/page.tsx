@@ -341,7 +341,7 @@ export default function HomePage() {
           </div>
 
           {loading ? (
-            <div className="flex gap-3 overflow-x-auto pb-2 hide-scrollbar">
+            <div className="flex gap-3 overflow-x-auto pb-2">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="min-w-[100px] h-[148px] bg-white border border-gray-100 rounded-[1.5rem] p-4 flex flex-col items-center justify-center animate-pulse shrink-0 shadow-sm">
                   <div className="w-12 h-12 bg-gray-100 rounded-full mb-3"></div>
@@ -353,7 +353,7 @@ export default function HomePage() {
           ) : loadError ? (
             <RequestError onRetry={() => setRetryCount((value) => value + 1)} />
           ) : (
-            <div className="flex gap-3 overflow-x-auto pb-2 snap-x hide-scrollbar">
+            <div className="flex gap-3 overflow-x-auto pb-2 snap-x">
               {gardenPlants.map((plant, idx) => {
                 const isActive = idx === 0;
                 const percent = typeof plant.growthPercent === "number" && Number.isFinite(plant.growthPercent)
